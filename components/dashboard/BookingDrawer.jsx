@@ -71,7 +71,7 @@ export default function BookingDrawer({ booking: b, visitTypes, dayLabel, doctor
           </div>
         )}
 
-        {b.attendanceReady && <AttendanceForm key={b.attendance?.version ?? 0} booking={b} />}
+        {b.attendanceReady && <AttendanceForm key={`${b.id}:${b.attendance?.version ?? 0}:${b.price}`} booking={b} />}
         {!b.attendance?.attended && <ChangeTypeForm b={b} visitTypes={visitTypes} />}
         <ChangeHistory changes={b.changes} visitTypes={visitTypes} />
       </div>
