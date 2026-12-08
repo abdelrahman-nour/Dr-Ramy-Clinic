@@ -56,7 +56,7 @@ begin
   end if;
   select * into a from public.booking_attendance where booking_id=p_booking;
   old_version:=coalesce(a.version,0);
-  if old_version<>p_version then raise exception 'Attendance modified by another user' using errcode='40001'; end if;
+  if old_version<>p_version then raise exception 'Attendance modified by another user' using errcode='PT409'; end if;
   if old_version=0 and not p_attended then raise exception 'No attendance to correct' using errcode='22023'; end if;
   insert into public.booking_attendance(booking_id,attended,amount_paid,payment_method,attended_at,recorded_by,recorded_by_name,updated_at,version)
   values(p_booking,p_attended,p_amount,p_method,case when p_attended then coalesce(a.attended_at,now()) else null end,auth.uid(),who,now(),old_version+1)

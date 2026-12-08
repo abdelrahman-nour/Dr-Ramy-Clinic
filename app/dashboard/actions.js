@@ -114,7 +114,7 @@ export async function saveAttendance(input) {
   const { error } = await supabase.rpc("record_attendance", { p_booking: input.id, p_attended: input.attended, p_amount: input.amount, p_method: input.method, p_version: input.version, p_reason: reason });
   if (error) {
     console.error("[attendance]", error.code);
-    return { error: error.code === "40001" ? "موظف آخر عدّل البيانات؛ اعمل تحديث قبل الحفظ." : error.code === "22023" ? "لا يمكن تسجيل حضور قبل بداية الموعد، أو البيانات غير صحيحة." : "تعذّر حفظ الحضور. تأكد من تطبيق تحديث قاعدة البيانات ومن اتصالك." };
+    return { error: ["PT409", "40001"].includes(error.code) ? "موظف آخر عدّل البيانات؛ اعمل تحديث قبل الحفظ." : error.code === "22023" ? "لا يمكن تسجيل حضور قبل بداية الموعد، أو البيانات غير صحيحة." : "تعذّر حفظ الحضور. تأكد من تطبيق تحديث قاعدة البيانات ومن اتصالك." };
   }
   refresh();
   return { ok: true };
