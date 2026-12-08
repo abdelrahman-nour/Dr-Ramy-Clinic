@@ -1,3 +1,4 @@
+import ClinicContact from "./ClinicContact";
 import Link from "next/link";
 import { clinic } from "@/config/clinic";
 import { clinicHours } from "@/lib/format";
@@ -9,7 +10,7 @@ export default function SiteFooter({ variant = "full" }) {
 
   if (variant === "simple") {
     return (
-      <footer className="bg-white border-t border-line">
+      <footer className="bg-white border-t border-line"><ClinicContact />
         <div className="max-w-290 mx-auto px-4 md:px-6 py-5 flex flex-wrap justify-between gap-3 text-[13px] text-muted">
           <span>
             © {year} {clinic.doctorName}
@@ -23,7 +24,7 @@ export default function SiteFooter({ variant = "full" }) {
   }
 
   return (
-    <footer className="bg-primary-dark text-white pt-12 pb-7">
+    <footer className="bg-primary-dark text-white pt-12 pb-7"><ClinicContact />
       <div className="max-w-290 mx-auto px-4 md:px-6 flex flex-col gap-8">
         <div className="flex flex-wrap justify-between gap-8">
           <div className="flex flex-col gap-1.5 max-w-90">

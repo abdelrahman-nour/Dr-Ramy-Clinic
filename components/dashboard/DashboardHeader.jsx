@@ -44,6 +44,7 @@ export default function DashboardHeader({ staff, page = "bookings" }) {
               <span className="hidden md:inline">سجل التعديلات</span>
             </Link>
           )}
+          <Link href="/dashboard/reports" className={iconBtn} aria-label="التقارير"><Icon name="chart" size={18}/><span className="hidden md:inline">التقارير</span></Link>
           <form action={logout}>
             <button type="submit" aria-label="خروج" className={iconBtn}>
               <Icon name="logout" size={18} />

@@ -1,4 +1,5 @@
 "use client";
+import AttendanceForm from "./AttendanceForm";
 
 import { useState, useTransition } from "react";
 import { changeVisitType } from "@/app/dashboard/actions";
@@ -63,20 +64,21 @@ export default function BookingDrawer({ booking: b, visitTypes, dayLabel, doctor
         {b.check && (
           <div className={`rounded-2xl px-4 py-3.5 flex flex-col gap-1 ${b.check.ok ? "bg-[#E6F6EE]" : "bg-accent-soft"}`}>
             <span className={`font-extrabold ${b.check.ok ? "text-[#17804A]" : "text-[#8A4A05]"}`}>
-              {b.check.ok ? "✓ السجل مطابق" : "⚠ راجع الروشتة"}
+              {b.check.ok ? "✓ السجل مطابق" : "راجع سجل الزيارات"}
             </span>
             <span className="text-sm">{b.check.text}</span>
-            <span className="text-[12.5px] text-muted">المريض لازم يوري الروشتة عند المكتب قبل ما يدخل.</span>
+            <span className="text-[12.5px] text-muted">تنبيه استرشادي من الزيارات المسجلة؛ راجع نوع الزيارة مع المريض.</span>
           </div>
         )}
 
-        <ChangeTypeForm b={b} visitTypes={visitTypes} />
+        {b.attendanceReady && <AttendanceForm key={b.attendance?.version ?? 0} booking={b} />}
+        {!b.attendance?.attended && <ChangeTypeForm b={b} visitTypes={visitTypes} />}
         <ChangeHistory changes={b.changes} visitTypes={visitTypes} />
       </div>
 
       {/* الإلغاء تحت */}
       <div className="px-6 py-4 border-t border-line">
-        <CancelButton id={b.id} name={b.patient_name} time={time} className="w-full min-h-12" />
+        {!b.attendance?.attended && <CancelButton id={b.id} name={b.patient_name} time={time} className="w-full min-h-12" />}
       </div>
     </Overlay>
   );
@@ -90,7 +92,7 @@ function Details({ b, visitTypes }) {
     ["النوع الحالي", name(b.visit_type)],
     ["المريض اختار", <span key="b" className={b.booked_type !== b.visit_type ? "text-[#8A4A05]" : ""}>{name(b.booked_type)}</span>],
     ["السعر", <span key="pr" className="font-extrabold text-[#B4610A]">{b.price} جنيه</span>],
-    ["زيارات قبل كده", b.visits > 0 ? `${b.visits}` : "أول مرة"],
+    ["زيارات قبل كده", b.visits > 0 ? `${b.visits}` : "لا حضور سابق مسجّل"],
     ["اتحجز من", b.source === "staff" ? `المكتب (${b.created_by_name ?? "—"})` : "الموقع"],
     ["وقت الحجز", cairoDateTime.format(new Date(b.created_at))],
   ];
@@ -161,7 +163,7 @@ function ChangeTypeForm({ b, visitTypes }) {
             multiline
             value={reason}
             onChange={(e) => setReason(e.target.value.slice(0, 200))}
-            placeholder="مثلاً: الروشتة بتقول إعادة كشف مش متابعة"
+            placeholder="مثلاً: الزيارة متابعة حسب مراجعة الدكتور"
             hint="السبب واسمك هيتسجلوا في سجل التعديلات."
           />
           <Button variant="dark" size="sm" onClick={save} disabled={pending || reason.trim().length < 3} className="h-12">

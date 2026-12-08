@@ -26,7 +26,7 @@ export const metadata = {
 export default async function HomePage() {
   // الأسعار من الداتابيز (نفس الأسعار اللي في صفحة الحجز)
   const supabase = await createClient();
-  const { data: prices } = await supabase.from("visit_types").select("code, name_ar, price").order("sort");
+  const { data: prices } = await supabase.from("visit_types").select("code, name_ar, price").in("code", ["kashf", "followup"]).order("sort");
 
   return (
     <div className="min-h-screen flex flex-col">

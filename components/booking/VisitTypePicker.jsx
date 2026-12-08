@@ -1,6 +1,6 @@
-import Icon from "@/components/ui/Icon";
 
-// اختيار نوع الزيارة (كشف / إعادة كشف / متابعة) + تنبيه الروشتة
+
+// عرض نوع الزيارة المتاح للمريض
 export default function VisitTypePicker({ types, value, onChange }) {
   if (types.length === 0) {
     return (
@@ -12,7 +12,7 @@ export default function VisitTypePicker({ types, value, onChange }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="نوع الزيارة">
+      <div className="grid grid-cols-1 sm:grid-cols-1 gap-2.5" role="radiogroup" aria-label="نوع الزيارة">
         {types.map((t) => {
           const active = t.code === value;
           return (
@@ -35,15 +35,7 @@ export default function VisitTypePicker({ types, value, onChange }) {
         })}
       </div>
 
-      {value !== "kashf" && (
-        <div role="note" className="flex gap-3 items-start bg-accent-soft rounded-2xl px-4 py-3.5 animate-fade-up">
-          <Icon name="file" size={22} className="text-[#B4610A] mt-0.5" />
-          <p className="text-sm leading-relaxed">
-            <strong>لازم تجيب الروشتة معاك</strong> وتوريها للسكرتيرة قبل ما تدخل.
-            {value === "reexam" && " إعادة الكشف بتبقى خلال أسبوعين من الكشف."} لو مش مطابقة، هيتحسب كشف جديد.
-          </p>
-        </div>
-      )}
+
     </>
   );
 }

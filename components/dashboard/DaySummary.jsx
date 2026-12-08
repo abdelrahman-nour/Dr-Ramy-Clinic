@@ -7,8 +7,10 @@ function countLabel(n) {
 }
 
 // 3 كروت فوق القايمة: عدد الحجوزات + الإيراد المتوقع + التقسيم
-export default function DaySummary({ summary }) {
+export default function DaySummary({ summary, attendanceReady = true }) {
   const cards = [
+    ["الحضور المسجّل", <span key="a">{attendanceReady ? summary.attended : "غير مفعّل"}</span>],
+    ["المحصّل فعليًا", <span key="paid" className="text-[#17804A]">{attendanceReady ? summary.collected.toLocaleString("en-US") + " جنيه" : "غير مفعّل"}</span>],
     ["الحجوزات", <span key="c" className="text-primary">{countLabel(summary.count)}</span>],
     [
       "الإيراد المتوقع",
@@ -25,12 +27,12 @@ export default function DaySummary({ summary }) {
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
       {cards.map(([label, value], i) => (
         <div
           key={label}
           style={{ animationDelay: `${i * 70}ms` }}
-          className={`bg-white border border-line rounded-2xl px-5 py-4 animate-fade-up ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}
+          className={`bg-white border border-line rounded-2xl px-5 py-4 animate-fade-up ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
         >
           <p className="text-sm text-muted">{label}</p>
           <p className="text-xl md:text-2xl font-extrabold mt-0.5">{value}</p>

@@ -18,7 +18,7 @@ export async function bookOnline({ day, time, name, phone, type, token } = {}) {
   if (
     typeof day !== "string" || !DATE_RE.test(day) ||
     typeof time !== "string" || !TIME_RE.test(time) ||
-    typeof type !== "string" ||
+    type !== "kashf" ||
     cleanName.length < 2 || cleanName.length > 60 ||
     !isValidPhone(cleanPhone)
   ) {

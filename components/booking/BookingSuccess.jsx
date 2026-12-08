@@ -39,8 +39,7 @@ export default function BookingSuccess({ dayLabel, slot, type, name, phone, onBo
         </dl>
 
         <p className="w-full bg-accent-soft rounded-xl px-4 py-3 text-sm font-semibold animate-fade-up" style={{ animationDelay: "450ms" }}>
-          الدفع في العيادة، ويا ريت توصل قبل ميعادك بـ 10 دقايق.
-          {type && type.code !== "kashf" && " ومتنساش الروشتة، لو مش مطابقة هيتحسب كشف جديد."}
+          الدفع في العيادة، ويا ريت توصل قبل ميعادك بـ {clinic.arriveEarly} دقايق.
         </p>
 
         <div className="w-full flex flex-wrap gap-2.5 animate-fade-up" style={{ animationDelay: "550ms" }}>

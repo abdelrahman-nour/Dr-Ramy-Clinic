@@ -69,9 +69,10 @@ function Row({ b, index, visitTypes, onOpen }) {
               زار {b.visits} {b.visits === 1 ? "مرة" : "مرات"}
             </Badge>
           ) : (
-            <Badge tone="green">جديد</Badge>
+            <Badge tone="gray">لا حضور سابق مسجّل</Badge>
           )}
-          {b.check && !b.check.ok && <Badge tone="orange">⚠ راجع الروشتة</Badge>}
+          {b.check && !b.check.ok && <Badge tone="orange">راجع سجل الزيارات</Badge>}
+          {b.attendance?.attended && <Badge tone="green">حضر · {b.attendance.amount_paid} ج</Badge>}
           {b.source === "staff" && <Badge tone="blue">من المكتب</Badge>}
           {b.changes.some((c) => c.action !== "create") && <Badge tone="gray">اتعدّل</Badge>}
         </span>

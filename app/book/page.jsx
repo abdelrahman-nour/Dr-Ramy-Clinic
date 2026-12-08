@@ -21,6 +21,7 @@ export default async function BookPage() {
     .from("visit_types")
     .select("code, name_ar, duration_min, price")
     .eq("patient_can_book", true)
+    .eq("code", "kashf")
     .order("sort");
 
   return (

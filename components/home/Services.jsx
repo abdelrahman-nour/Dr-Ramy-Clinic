@@ -9,10 +9,10 @@ export default function Services() {
     <section id="services" className="scroll-mt-20 py-16 md:py-24 bg-white">
       <div className="max-w-290 mx-auto px-4 md:px-6 flex flex-col gap-10">
         <Reveal>
-          <SectionTitle eyebrow="الخدمات" title="بنعالج إيه في العيادة؟" />
+          <SectionTitle eyebrow="الخدمات" title="خدمات العيادة" />
         </Reveal>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {clinic.services.map((s, i) => (
             <Reveal
               as="li"

@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { clinic } from "@/config/clinic";
-import { generateDays } from "@/lib/slots";
+import Link from "next/link";
+import { isDateKey } from "@/lib/reports";
+import { generateDays, cairoNow } from "@/lib/slots";
 import { formatDay } from "@/lib/format";
 import { getDayData } from "@/lib/dashboard/getDayData";
 import DayChips from "@/components/ui/DayChips";
@@ -28,9 +30,9 @@ export default async function DashboardPage({ searchParams }) {
   // اليوم المختار جاي من اللينك: /dashboard?day=2026-10-29 (لو مش من الأيام المسموحة، نعرض النهارده)
   const days = generateDays();
   const { day } = await searchParams;
-  const selectedDay = days.includes(day) ? day : days[0];
+  const selectedDay = isDateKey(day) ? day : cairoNow().date;
 
-  const { error, rows, visitTypes, staff, summary } = await getDayData(
+  const { error, rows, visitTypes, staff, summary, attendanceReady } = await getDayData(
     supabase,
     {
       day: selectedDay,
@@ -46,6 +48,11 @@ export default async function DashboardPage({ searchParams }) {
       <DashboardHeader staff={staff} />
 
       <main className="max-w-290 mx-auto px-4 md:px-6 pt-5 md:pt-7 pb-14 flex flex-col gap-5">
+        <form action="/dashboard" className="flex flex-wrap items-end gap-3">
+          <label className="text-sm font-bold">عرض يوم سابق أو قادم<input type="date" name="day" required defaultValue={selectedDay} className="block min-h-11 rounded-xl border border-line px-3 bg-white" /></label>
+          <button className="min-h-11 px-5 rounded-xl bg-primary text-white font-bold">عرض اليوم</button>
+          <Link href={`/dashboard/reports?day=${selectedDay}`} className="font-bold text-primary py-3">التقارير والإيرادات وExcel</Link>
+        </form>
         <DayChips
           days={days}
           selected={selectedDay}
@@ -71,7 +78,7 @@ export default async function DashboardPage({ searchParams }) {
             {staff && (
               <NewBookingButton
                 days={days}
-                initialDay={selectedDay}
+                initialDay={days.includes(selectedDay) ? selectedDay : days[0]}
                 visitTypes={visitTypes}
               />
             )}
@@ -80,11 +87,12 @@ export default async function DashboardPage({ searchParams }) {
 
         {error ? (
           <div className="rounded-2xl bg-danger-soft px-5 py-6 text-center font-bold text-danger">
-            معرفناش نجيب الحجوزات، اتأكد من النت واعمل تحديث.
+            تعذّر تحميل الحجوزات. اتأكد من الاتصال ومن تطبيق تحديث الحضور 010 على قاعدة البيانات.
           </div>
         ) : (
           <>
-            <DaySummary summary={summary} />
+            {!attendanceReady && <p role="status" className="rounded-xl bg-accent-soft p-4 font-semibold">الحجوزات متاحة. لتفعيل الحضور والتحصيل والتقارير، طبّق تحديث قاعدة البيانات 010 أولًا. أرقام التحصيل غير متاحة قبل التفعيل.</p>}
+            <DaySummary summary={summary} attendanceReady={attendanceReady} />
             {rows.length === 0 ? (
               <div className="bg-white border-[1.5px] border-dashed border-[#DCD3E3] rounded-[20px] px-6 py-12 flex flex-col items-center gap-2 text-center animate-fade-in">
                 <Icon
