@@ -18,4 +18,3 @@ export async function GET(request) {
     return new Response(new Uint8Array(dailyWorkbook(day,rows)),{headers:{...headers,"Content-Type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Content-Disposition":'attachment; filename="clinic-'+day+'.xlsx"'}});
   } catch { return Response.json({error:"تعذّر تجهيز الملف. راجع تحديث قاعدة البيانات وحاول مجددًا."},{status:503,headers}); }
 }
-

@@ -10,4 +10,3 @@ do $$ begin
 end; $$;
 delete from public.visit_types where code='reexam';
 commit;
-

@@ -80,4 +80,3 @@ end; $$;
 create trigger bookings_guard_attendance before update of status,visit_type on public.bookings
 for each row execute function public.guard_attended_booking();
 commit;
-

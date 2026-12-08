@@ -47,4 +47,3 @@ select id,slot_date,slot_time from public.bookings
 where status='confirmed' and slot_date >= (now() at time zone 'Africa/Cairo')::date
   and (slot_time>time '20:30' or slot_time<time '16:00' or extract(dow from slot_date)=5);
 commit;
-

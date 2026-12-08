@@ -6,4 +6,3 @@ export default function ClinicContact() {
     <Icon name="phone" size={24} />
   </a>;
 }
-

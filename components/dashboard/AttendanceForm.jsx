@@ -31,4 +31,3 @@ export default function AttendanceForm({ booking }) {
     {saved && <p className="text-xs text-muted">آخر تسجيل بواسطة {saved.recorded_by_name}. جميع التصحيحات محفوظة في سجل التحصيل.</p>}
   </form>;
 }
-
